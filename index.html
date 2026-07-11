@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Empty Chair</title>
+<meta name="description" content="A quiet place to write to someone, without expecting a reply." />
+<meta name="theme-color" content="#1B2130" />
+
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="room">
+    <div class="chair-scene">
+      <svg class="chair" viewBox="0 0 512 512" aria-hidden="true">
+        <g stroke="var(--chair-line)" stroke-width="7" stroke-linecap="round" fill="none">
+          <line x1="180" y1="120" x2="180" y2="300"/>
+          <line x1="332" y1="120" x2="332" y2="300"/>
+          <line x1="180" y1="120" x2="332" y2="120"/>
+          <line x1="160" y1="300" x2="352" y2="300"/>
+          <line x1="160" y1="300" x2="160" y2="340"/>
+          <line x1="352" y1="300" x2="352" y2="340"/>
+          <line x1="180" y1="340" x2="170" y2="420"/>
+          <line x1="332" y1="340" x2="342" y2="420"/>
+          <line x1="200" y1="340" x2="200" y2="400"/>
+          <line x1="312" y1="340" x2="312" y2="400"/>
+        </g>
+      </svg>
+      <div class="glow-field" id="glowField" aria-hidden="true"></div>
+    </div>
+
+    <p class="eyebrow">a place to say what didn't get said</p>
+    <h1 class="title">Empty Chair</h1>
+
+    <section class="writing-desk">
+      <input
+        id="recipient"
+        class="recipient-input"
+        type="text"
+        placeholder="Who is this for?"
+        maxlength="60"
+        autocomplete="off"
+      />
+      <textarea
+        id="message"
+        class="message-input"
+        placeholder="Say it here. No one will reply — that's the point."
+        rows="6"
+        maxlength="4000"
+      ></textarea>
+      <div class="desk-footer">
+        <span class="hint">Once left, it can be read again, but never changed.</span>
+        <button id="leaveBtn" class="leave-btn">Leave it on the chair</button>
+      </div>
+    </section>
+
+    <section class="entries" id="entries" aria-live="polite">
+      <!-- entries injected by app.js -->
+    </section>
+
+    <template id="entryTemplate">
+      <article class="entry">
+        <header class="entry-header">
+          <span class="entry-to"></span>
+          <span class="entry-time"></span>
+        </header>
+        <p class="entry-body"></p>
+        <button class="entry-delete" aria-label="Remove this letter">remove</button>
+      </article>
+    </template>
+
+    <p class="footer-note" id="emptyNote">Nothing's been left yet. The chair is waiting.</p>
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>
